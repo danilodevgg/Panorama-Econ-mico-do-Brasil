@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import requests
 
-URL = "https://apisidra.ibge.gov.br/values/t/6390/n1/1/v/5933/p/201603-202512?formato=json"
+URL = "https://apisidra.ibge.gov.br/values/t/6390/n1/1/v/5933/p/201601-202512?formato=json"
 
 raiz_projeto = Path(__file__).resolve().parent.parent
 caminho_arquivo = raiz_projeto / "data" / "bronze" / "rendimentomensal.json"
