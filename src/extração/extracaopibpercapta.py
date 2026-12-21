@@ -4,7 +4,7 @@ import requests
 
 URL = "https://apisidra.ibge.gov.br/values/t/6784/n1/1/v/9812/p/2016-2024?formato=json"
 
-raiz_projeto = Path(__file__).resolve().parent.parent
+raiz_projeto = Path(__file__).resolve().parent.parent.parent
 caminho_arquivo = raiz_projeto / "data" / "bronze" / "pibpercapta.json"
 
 dados = requests.get(URL, timeout=60)
