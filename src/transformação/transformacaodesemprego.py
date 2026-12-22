@@ -4,7 +4,7 @@ from pathlib import Path
 import os
 
 with open(
-    "data/bronze/desemprego_sidra.json",
+    "data/bronze/desemprego.json",
     "r",
     encoding="utf-8"
 ) as arquivo:
