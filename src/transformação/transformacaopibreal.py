@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 with open(
-    "data/bronze/pibnominaltrimestral.json",
+    "data/bronze/pibrealtrimestral.json",
     "r",
     encoding="utf-8"
 ) as arquivo:
@@ -13,17 +13,33 @@ with open(
 
 def transformar_dados(dados: list[dict]) -> pd.DataFrame:
     """
-    Transforma os dados do PIB nominal trimestral em um DataFrame do pandas.
+    Transforma os dados do PIB real trimestral em um DataFrame do pandas.
 
     Args:
-        dados (list[dict]): Lista de dicionários contendo os dados do PIB nominal trimestral.
+        dados (list[dict]): Lista de dicionários contendo os dados do PIB real trimestral.
 
     Returns:
         pd.DataFrame: DataFrame contendo os dados transformados.
     """
     df = pd.DataFrame(dados)
     df = df[1:]
-    df["data"] = pd.to_datetime(df["D3C"], format="%Y%m")
+    partes = df["D3N"].str.extract(
+    r"(?P<trimestre>[1-4]).*?(?P<ano>\d{4})"
+    )
+
+    meses = {
+    "1": "01",
+    "2": "04",
+    "3": "07",
+    "4": "10"
+    }
+
+    df["data"] = pd.to_datetime(
+    partes["ano"] + "-" +
+    partes["trimestre"].map(meses) + "-01",
+    format="%Y-%m-%d",
+    errors="raise"
+    )
     df = df.drop(columns=["NC","NN","D1C","D2C","D1N","D2N","D3C","MN","D4C","D4N","MC"])
     df["V"] = pd.to_numeric(df["V"], errors="coerce")
     rename_dict = {
@@ -39,7 +55,7 @@ print("Transformação concluída!")
 df = transformar_dados(dados)
 os.makedirs("data/silver", exist_ok=True) 
 df.to_csv(
-    "data/silver/pibnominal_tratado.csv",
+    "data/silver/pibreal_tratado.csv",
     index=False,
     encoding="utf-8-sig"
 )

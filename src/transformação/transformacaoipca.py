@@ -23,12 +23,13 @@ def transformar_dados(dados: list[dict]) -> pd.DataFrame:
     df = pd.DataFrame(dados)
     df = df[1:]
     df["data"] = pd.to_datetime(df["D3C"], format="%Y%m")
-    df = df.drop(columns=["MC","NC","D2C","D1C","D2N","NN","D1N","D3C","MN"])
+    df = df.drop(columns=["MC","NC","D2C","D1C","NN","D1N","D3C","MN"])
     df["V"] = pd.to_numeric(df["V"], errors="coerce")
     rename_dict = {
         "V": "valor",
         "D3N": "mes",
-        "D4N": "ano"
+        "D4N": "ano",
+        "D2N": "indice"
     }
 
 
