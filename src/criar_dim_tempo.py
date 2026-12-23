@@ -40,7 +40,7 @@ print(df.info())
 print("Datas duplicadas:", df["data"].duplicated().sum())
 print("IDs duplicados:", df["data_id"].duplicated().sum())
 
-datas_path = Path("data/ouro/dim_tempo.csv")
+datas_path = Path("data/gold/dim_tempo.csv")
 datas_path.parent.mkdir(parents=True, exist_ok=True)
 df.to_csv(datas_path, index=False, encoding="utf-8-sig")
 print(f"Arquivo CSV criado em: {datas_path.resolve()}")

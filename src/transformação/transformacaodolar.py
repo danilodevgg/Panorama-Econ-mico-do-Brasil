@@ -23,7 +23,8 @@ def transformar_dados(dados: list[dict]) -> pd.DataFrame:
     df = pd.DataFrame(dados)
     df = df[1:]
     df ["data"] = pd.to_datetime(df["data"], format="%d/%m/%Y")
-    df ["valor"] = pd.to_numeric(df["valor"], errors="coerce")
+    df ["valor_dolar"] = pd.to_numeric(df["valor"], errors="coerce")
+    df = df.drop(columns=["valor"])
     return df   
 
 df = transformar_dados(dados)

@@ -27,9 +27,9 @@ def transformar_dados(dados: list[dict]) -> pd.DataFrame:
     df = df.drop(columns=["NC","NN","D1C","D2C","D1N","D2N","D3C","MN","MC"])
     df["V"] = pd.to_numeric(df["V"], errors="coerce")
     rename_dict = {
-        "V": "valor",
-        "D3N": "trsimestre",
-        "D4N": "ano"
+        "V": "valor_rendimento",
+        "D3N": "trimestre",
+        "data": "data"
     }
     
     df = df.rename(columns=rename_dict)
